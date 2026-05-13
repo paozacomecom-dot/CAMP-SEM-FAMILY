@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CAMP SEM FAMILY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Prompt',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(circle at top,#1e1b4b,#0f172a 65%);
+
+    color:white;
+
+    padding:18px;
+
+    overflow-x:hidden;
+}
+
+/* HEADER */
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:18px;
+}
+
+.header h1{
+
+    font-size:52px;
+
+    font-weight:900;
+
+    background:
+    linear-gradient(
+        90deg,
+        #facc15,
+        #ffffff,
+        #38bdf8
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.header p{
+
+    opacity:0.75;
+
+    margin-top:5px;
+
+    font-size:16px;
+}
+
+/* SCOREBOARD */
+
+.scoreboard{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:14px;
+}
+
+/* TEAM CARD */
+
+.team-card{
+
+    border-radius:22px;
+
+    padding:16px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,0.35);
+
+    transition:0.2s;
+}
+
+/* TEAM NAME */
+
+.team-name{
+
+    width:100%;
+
+    background:transparent;
+
+    border:none;
+    outline:none;
+
+    text-align:center;
+
+    font-size:24px;
+    font-weight:900;
+
+    margin-bottom:8px;
+}
+
+/* SMALL COLOR PICKER */
+
+.color-picker{
+
+    width:38px;
+
+    height:38px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    position:absolute;
+
+    top:12px;
+
+    right:12px;
+
+    background:none;
+
+    padding:0;
+
+    overflow:hidden;
+}
+
+.color-picker::-webkit-color-swatch{
+
+    border:none;
+
+    border-radius:50%;
+}
+
+.color-picker::-webkit-color-swatch-wrapper{
+
+    padding:0;
+}
+
+/* SCORE */
+
+.score{
+
+    text-align:center;
+
+    font-size:58px;
+    font-weight:900;
+
+    margin-bottom:12px;
+
+    text-shadow:
+    0 0 16px rgba(255,255,255,0.4);
+}
+
+/* BUTTONS */
+
+.controls{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:8px;
+}
+
+button{
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:10px;
+
+    font-size:15px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    color:white;
+
+    transition:0.2s;
+}
+
+button:hover{
+
+    transform:scale(1.05);
+}
+
+.add{
+
+    background:
+    rgba(255,255,255,0.18);
+}
+
+.reset{
+
+    background:#ef4444;
+}
+
+/* TEAM COLORS */
+
+.c1{background:linear-gradient(135deg,#ef4444,#7f1d1d);}
+.c2{background:linear-gradient(135deg,#3b82f6,#172554);}
+.c3{background:linear-gradient(135deg,#22c55e,#14532d);}
+.c4{background:linear-gradient(135deg,#f59e0b,#78350f);}
+.c5{background:linear-gradient(135deg,#ec4899,#831843);}
+.c6{background:linear-gradient(135deg,#06b6d4,#164e63);}
+.c7{background:linear-gradient(135deg,#8b5cf6,#312e81);}
+.c8{background:linear-gradient(135deg,#eab308,#713f12);}
+
+/* FOOTER */
+
+.footer{
+
+    text-align:center;
+
+    margin-top:18px;
+
+    opacity:0.7;
+
+    font-size:14px;
+}
+
+/* REVEAL BUTTON */
+
+.reveal-box{
+
+    text-align:center;
+
+    margin-top:22px;
+}
+
+.reveal-btn{
+
+    padding:14px 28px;
+
+    border:none;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:18px;
+    font-weight:900;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        90deg,
+        #f59e0b,
+        #ef4444
+    );
+
+    transition:0.25s;
+}
+
+.reveal-btn:hover{
+
+    transform:scale(1.08);
+}
+
+/* RANKING */
+
+.ranking{
+
+    margin-top:22px;
+
+    padding:20px;
+
+    border-radius:24px;
+
+    background:
+    linear-gradient(
+        135deg,
+        rgba(255,255,255,0.12),
+        rgba(255,255,255,0.04)
+    );
+
+    border:
+    2px solid rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(14px);
+
+    display:none;
+
+    animation:fadeZoom 0.5s ease;
+}
+
+.ranking.show{
+
+    display:block;
+}
+
+.ranking-header{
+
+    text-align:center;
+
+    font-size:34px;
+    font-weight:900;
+
+    margin-bottom:6px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #facc15,
+        #ffffff
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.ranking-sub{
+
+    text-align:center;
+
+    opacity:0.7;
+
+    margin-bottom:18px;
+
+    font-size:14px;
+
+    letter-spacing:3px;
+}
+
+/* 8 TEAM FIT SCREEN */
+
+.mega-rank-list{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:10px;
+}
+
+.rank-item{
+
+    padding:14px 16px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    font-size:18px;
+    font-weight:900;
+
+    box-shadow:
+    0 6px 14px rgba(0,0,0,0.25);
+
+    animation:rankPop 0.35s ease;
+}
+
+.rank-item span:last-child{
+
+    font-size:24px;
+}
+
+/* CHAMPION */
+
+.rank-item:first-child{
+
+    border:2px solid gold;
+
+    box-shadow:
+    0 0 18px rgba(255,215,0,0.5);
+}
+
+/* EFFECT */
+
+@keyframes fadeZoom{
+
+    from{
+        opacity:0;
+        transform:scale(0.9);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes rankPop{
+
+    0%{
+        opacity:0;
+        transform:scale(0.7);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .scoreboard{
+        grid-template-columns:1fr;
+    }
+
+    .mega-rank-list{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SOUND -->
+
+<audio id="scoreSound">
+<source src="https://assets.mixkit.co/active_storage/sfx/2013/2013-preview.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HEADER -->
+
+<div class="header">
+
+<h1>🏆 CAMP SEM FAMILY</h1>
+
+<p>
+ระบบนับคะแนนค่าย
+</p>
+
+</div>
+
+<!-- SCOREBOARD -->
+
+<div class="scoreboard" id="scoreboard"></div>
+
+<div class="footer">
+คะแนนบันทึกอัตโนมัติ
+</div>
+
+<!-- REVEAL -->
+
+<div class="reveal-box">
+
+<button class="reveal-btn"
+onclick="toggleRanking()">
+
+🎉 REVEAL FINAL RANKING
+
+</button>
+
+</div>
+
+<!-- RANKING -->
+
+<div class="ranking"
+id="rankingSection">
+
+<div class="ranking-header">
+🏆 FINAL RANKING
+</div>
+
+<div class="ranking-sub">
+CAMP SEM FAMILY
+</div>
+
+<div class="mega-rank-list"
+id="rankList"></div>
+
+</div>
+
+<script>
+
+const colors = [
+
+"c1","c2","c3","c4",
+"c5","c6","c7","c8"
+
+];
+
+const defaultTeams = [
+
+{
+name:"กลุ่ม 1",
+score:0,
+textColor:"#ffffff"
+},
+
+{
+name:"กลุ่ม 2",
+score:0,
+textColor:"#ffffff"
+},
+
+{
+name:"กลุ่ม 3",
+score:0,
+textColor:"#ffffff"
+},
+
+{
+name:"กลุ่ม 4",
+score:0,
+textColor:"#ffffff"
+},
+
+{
+name:"กลุ่ม 5",
+score:0,
+textColor:"#ffffff"
+},
+
+{
+name:"กลุ่ม 6",
+score:0,
+textColor:"#ffffff"
+},
+
+{
+name:"กลุ่ม 7",
+score:0,
+textColor:"#ffffff"
+},
+
+{
+name:"กลุ่ม 8",
+score:0,
+textColor:"#ffffff"
+}
+
+];
+
+let teams =
+
+JSON.parse(
+localStorage.getItem("campTeams")
+)
+
+|| defaultTeams;
+
+const scoreboard =
+
+document.getElementById("scoreboard");
+
+/* SAVE */
+
+function saveData(){
+
+localStorage.setItem(
+"campTeams",
+JSON.stringify(teams)
+);
+
+}
+
+/* RENDER */
+
+function renderTeams(){
+
+scoreboard.innerHTML = "";
+
+teams.forEach((team,index)=>{
+
+const card =
+
+document.createElement("div");
+
+card.className =
+
+`team-card ${colors[index]}`;
+
+card.innerHTML = `
+
+<input
+type="color"
+class="color-picker"
+value="${team.textColor}"
+onchange="changeColor(${index},this.value)"
+>
+
+<input
+class="team-name"
+style="color:${team.textColor}"
+value="${team.name}"
+onchange="changeName(${index},this.value)"
+>
+
+<div class="score">
+${team.score}
+</div>
+
+<div class="controls">
+
+<button class="add"
+onclick="addScore(${index},100)">
++100
+</button>
+
+<button class="add"
+onclick="addScore(${index},500)">
++500
+</button>
+
+<button class="add"
+onclick="addScore(${index},1000)">
++1000
+</button>
+
+<button class="add"
+onclick="addScore(${index},1500)">
++1500
+</button>
+
+<button class="add"
+onclick="addScore(${index},2000)">
++2000
+</button>
+
+<button class="add"
+onclick="addScore(${index},5000)">
++5000
+</button>
+
+<button class="reset"
+onclick="resetScore(${index})">
+RESET
+</button>
+
+</div>
+
+`;
+
+scoreboard.appendChild(card);
+
+});
+
+updateRanking();
+
+}
+
+/* ADD SCORE */
+
+function addScore(index,amount){
+
+teams[index].score += amount;
+
+/* SOUND */
+
+const sound =
+
+document.getElementById("scoreSound");
+
+sound.currentTime = 0;
+
+sound.play();
+
+/* EFFECT */
+
+const cards =
+
+document.querySelectorAll(".team-card");
+
+cards[index].style.transform =
+"scale(1.08)";
+
+cards[index].style.boxShadow =
+"0 0 35px rgba(255,255,255,0.8)";
+
+setTimeout(()=>{
+
+cards[index].style.transform =
+"scale(1)";
+
+cards[index].style.boxShadow =
+"0 8px 20px rgba(0,0,0,0.35)";
+
+},180);
+
+saveData();
+
+renderTeams();
+
+}
+
+/* RESET */
+
+function resetScore(index){
+
+teams[index].score = 0;
+
+saveData();
+
+renderTeams();
+
+}
+
+/* CHANGE NAME */
+
+function changeName(index,newName){
+
+teams[index].name = newName;
+
+saveData();
+
+updateRanking();
+
+}
+
+/* CHANGE COLOR */
+
+function changeColor(index,newColor){
+
+teams[index].textColor = newColor;
+
+saveData();
+
+renderTeams();
+
+}
+
+/* UPDATE RANKING */
+
+function updateRanking(){
+
+const rankList =
+
+document.getElementById("rankList");
+
+rankList.innerHTML = "";
+
+const sorted =
+
+[...teams].sort((a,b)=>b.score-a.score);
+
+sorted.forEach((team,index)=>{
+
+const div =
+
+document.createElement("div");
+
+div.className =
+
+`rank-item ${colors[teams.indexOf(team)]}`;
+
+let medal = "";
+
+if(index===0){
+
+medal = "🥇";
+
+}
+else if(index===1){
+
+medal = "🥈";
+
+}
+else if(index===2){
+
+medal = "🥉";
+
+}
+else{
+
+medal = `#${index+1}`;
+
+}
+
+div.innerHTML = `
+
+<span style="color:${team.textColor}">
+${medal} ${team.name}
+</span>
+
+<span>
+${team.score}
+</span>
+
+`;
+
+rankList.appendChild(div);
+
+});
+
+}
+
+/* TOGGLE RANKING */
+
+function toggleRanking(){
+
+const ranking =
+
+document.getElementById("rankingSection");
+
+ranking.classList.toggle("show");
+
+ranking.style.animation = "none";
+
+setTimeout(()=>{
+
+ranking.style.animation =
+"fadeZoom 0.5s ease";
+
+},10);
+
+}
+
+/* START */
+
+renderTeams();
+
+</script>
+
+</body>
+</html>
